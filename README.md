@@ -25,3 +25,14 @@ streamlit run app.py
 ```bash
 pytest -v
 ```
+
+## Deployment
+
+- **Streamlit Community Cloud (free):** [Deploy app.py](https://share.streamlit.io/deploy?repository=AbhishekPatel9305/Language-Translation-Tool&branch=main&mainModule=app.py)
+- **Render (Docker):** [Deploy to Render](https://render.com/deploy?repo=https://github.com/AbhishekPatel9305/Language-Translation-Tool)
+- **Local Docker:**
+
+```bash
+docker build -t language-translation-tool .
+docker run --rm -p 8501:8501 language-translation-tool
+```
