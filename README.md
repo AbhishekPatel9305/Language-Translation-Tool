@@ -1,55 +1,27 @@
-# Language Translation Tool
+# LinguaStudio — Multilingual Translation & Voice Studio
 
-A Streamlit-based translation web application that allows users to translate text between languages and listen to the translated result using text-to-speech.
+Modern **Streamlit** translation studio supporting 25+ world and Indian languages with automatic engine fallback, custom glossary term protection, batch document translation, and downloadable MP3 speech synthesis.
 
-## Overview
-
-This project provides a lightweight multilingual interface for text translation. Users can enter source text, provide source and target language codes, generate the translation, and play the translated output directly in the app.
+> Upgraded from legacy `googletrans==4.0.0-rc1` (broken on modern Python/httpx) to **`deep-translator`** with automatic `Google Translate → MyMemory` failover.
 
 ## Features
+- **25+ Languages:** English, Hindi, Punjabi, Bengali, Marathi, Tamil, Telugu, Gujarati, Urdu, Spanish, French, German, Arabic, Japanese, Korean, Chinese, and more.
+- **Automatic Fallback:** Seamlessly fails over from Google Translate to MyMemory if an engine errors.
+- **Custom Glossary Protection:** Mask brand names or apply forced `term => replacement` rules so technical words stay intact.
+- **Voice Output:** Play and download MP3 audio synthesized via `gTTS`.
+- **Batch `.txt` Translation:** Translate documents line-by-line and export results as CSV.
+- **Session History & Export:** Export full translation logs as CSV or JSON.
+- **Automated Tests & CI:** Deterministic mocked `pytest` suite running on GitHub Actions.
 
-- translate text between user-selected languages
-- browser-based Streamlit interface
-- translated text display with source-language detection
-- in-app audio playback for translated text
-
-## Tech Stack
-
-- Python
-- Streamlit
-- googletrans
-- gTTS
-
-## Main File
-
-- `app.py` - Streamlit application for translation and audio playback
-
-## How To Run
+## Quickstart
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Usage
+## Run Tests
 
-1. Enter the text to translate.
-2. Provide the source language code, such as `en`.
-3. Provide the target language code, such as `hi`, `fr`, or `es`.
-4. Click `Translate` to view the translated text and play the generated audio.
-
-## Learning Focus
-
-This project demonstrates:
-
-- API-backed language translation workflows
-- rapid prototyping with Streamlit
-- integrating text-to-speech into Python apps
-- building simple user-facing AI utility tools
-
-## Future Improvements
-
-- replace free translation libraries with a more stable production API
-- add language dropdowns instead of manual code entry
-- improve validation and error handling
-- support downloadable translated audio files
+```bash
+pytest -v
+```

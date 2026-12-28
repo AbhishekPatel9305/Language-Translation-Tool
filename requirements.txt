@@ -1,3 +1,5 @@
-streamlit==1.35.0
-googletrans==4.0.0-rc1
-gTTS==2.3.2
+streamlit>=1.39
+deep-translator>=1.11.4
+gTTS>=2.5.3
+pandas>=2.2
+pytest>=8.2
